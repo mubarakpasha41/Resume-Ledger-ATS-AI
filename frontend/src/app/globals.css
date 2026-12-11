@@ -1,0 +1,156 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    background-color: #09090b;
+    color: #f4f4f5;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes ledgerFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ledgerBarGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes gradientRibbon {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes barShimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(220%);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateX(-40%);
+  }
+  50% {
+    transform: translateX(110%);
+  }
+  100% {
+    transform: translateX(-40%);
+  }
+}
+
+@keyframes voiceEqualizer {
+  0%,
+  100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-ledger-enter {
+  animation: ledgerFadeSlide 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-bar-grow {
+  transform-origin: left center;
+  animation: ledgerBarGrow 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-gradient-ribbon {
+  background: linear-gradient(
+    90deg,
+    #18181b,
+    #991b1b,
+    #dc2626,
+    #ef4444,
+    #7f1d1d,
+    #18181b
+  );
+  background-size: 260% 100%;
+  animation: gradientRibbon 8s ease infinite;
+}
+
+.animate-float-gentle {
+  animation: floatGentle 4.8s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: floatGentle 5.4s ease-in-out 1.4s infinite;
+}
+
+.animate-bar-shimmer {
+  animation: barShimmer 2.4s ease-in-out infinite;
+}
+
+.animate-scan-sweep {
+  animation: scanSweep 1.6s ease-in-out infinite;
+}
+
+.animate-voice-bar {
+  transform-origin: bottom center;
+  animation: voiceEqualizer 0.75s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ledger-enter,
+  .animate-bar-grow,
+  .animate-gradient-ribbon,
+  .animate-float-gentle,
+  .animate-float-delayed,
+  .animate-bar-shimmer,
+  .animate-scan-sweep,
+  .animate-voice-bar {
+    animation: none !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #18181b !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
